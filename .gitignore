@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Never commit video or raw photography — GitHub has a 100MB per-file
+# limit and large binaries make the repository unusable.
+# Video belongs on YouTube and is embedded. Raw photos live in
+# ~/Movies and ~/Pictures, not here. Only optimised web images
+# under img/ should be committed.
+*.mov
+*.mp4
+*.avi
+*.RAW
+*.CR2
+*.NEF
+*.ARW
+*.psd
