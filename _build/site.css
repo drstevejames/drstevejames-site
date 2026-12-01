@@ -43,7 +43,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 20px; padding-bottom: 20px; }
 .brand { font-size: 20px; text-decoration: none; line-height: 1.2; white-space: nowrap; }
 .brand span { color: var(--quiet); }
-.nav { display: flex; gap: 26px; font-family: var(--sans); font-size: 14px; letter-spacing: .03em; }
+.nav { display: flex; gap: 24px; font-family: var(--sans); font-size: 14px; letter-spacing: .03em; }
 .nav a { text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--brass); }
 .head-right { display: flex; align-items: center; gap: 14px; }
@@ -208,7 +208,7 @@ tr:last-child td { border-top: 1px solid var(--ink); border-bottom: 1px solid va
 .site-foot li { margin: 0 0 6px; }
 
 /* ---------- small screens ---------- */
-@media (max-width: 1040px) {
+@media (max-width: 1120px) {
   .nav { display: none; }
   .menu { display: block; }
 }

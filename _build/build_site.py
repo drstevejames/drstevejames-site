@@ -226,15 +226,16 @@ def header(root, current):
     def link(s, n):
         cur = ' aria-current="page"' if s == current else ""
         return f'<a href="{root}{s}/"{cur}>{n}</a>'
-    links = "".join(link(s, n) for s, n in NAV)
     home = root or "./"
+    home_cur = ' aria-current="page"' if current is None and root != "/" else ""
+    links = f'<a href="{home}"{home_cur}>Home</a>' + "".join(link(s, n) for s, n in NAV)
     return f"""<header class="site-head">
   <div class="wrap">
     <a class="brand" href="{home}">Dr Steve James <span>· Whole Life Medicine</span></a>
     <nav class="nav" aria-label="Primary">{links}</nav>
     <div class="head-right">
       <a class="btn small" href="{root}book/">Book an initial talk</a>
-      <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="{home}"{' aria-current="page"' if current is None and root != "/" else ""}>Home</a>{links}{link("book", "Book an initial talk")}{link("for-referrers", "For referrers")}</nav></details>
+      <details class="menu"><summary>Menu</summary><nav aria-label="Menu">{links}{link("book", "Book an initial talk")}{link("for-referrers", "For referrers")}</nav></details>
     </div>
   </div>
 </header>
