@@ -24,6 +24,10 @@ body {
   text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
+/* even out wrapped headings so a single word is never left alone on the last line */
+h1, h2, h3, h4, .marker, .eyebrow, .promise p, .process .words p, blockquote.q p, figcaption { text-wrap: balance; }
+p, li, td { text-wrap: pretty; }
+a[href^="https://wa.me"] { white-space: nowrap; }  /* never split the phone number across lines */
 a { color: inherit; text-decoration-color: var(--brass); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }

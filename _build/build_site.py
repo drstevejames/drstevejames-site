@@ -46,6 +46,7 @@ def slug(t):
 def clean(md, root):
     for a, z in HELD.get("replace", {}).items():
         md = md.replace(a, z)
+    md = re.sub(r"(?<!\[)\+44 7346 004233(?!\]\()", f"[{PHONE}]({WA})", md)
     md = re.sub(r"\*\*\[(?:(?!\*\*\[).)*?\]\*\*", "", md, flags=re.S)
     md = re.sub(r"\[Secondary link:.*?\]", "", md)
     md = "\n\n".join(p for p in re.split(r"\n\s*\n", md) if not p.lstrip().startswith(tuple(HELD["paragraphs"])))
@@ -115,8 +116,8 @@ def parse(body, root):
 def md2html(md):
     h = markdown.markdown(md, extensions=["tables", "smarty"])
     # numbered steps: "**1 · Title**" opening a paragraph becomes a step heading
-    h = re.sub(r"<p><strong>(\d) · (.*?)</strong>\s*</p>", r'<h3 class="step"><span class="n">0\1</span><span>\2</span></h3>', h, flags=re.S)
-    h = re.sub(r"<p><strong>(\d) · (.*?)</strong>\s*\n", r'<h3 class="step"><span class="n">0\1</span><span>\2</span></h3>\n<p>', h, flags=re.S)
+    h = re.sub(r"<p><strong>(\d) · (.*?)\.?</strong>\s*</p>", r'<h3 class="step"><span class="n">0\1</span><span>\2</span></h3>', h, flags=re.S)
+    h = re.sub(r"<p><strong>(\d) · (.*?)\.?</strong>\s*\n", r'<h3 class="step"><span class="n">0\1</span><span>\2</span></h3>\n<p>', h, flags=re.S)
     # client quotes: an italic quoted paragraph, optionally attributed after a dash
     def quote(m):
         who = m.group(2).strip()
@@ -203,6 +204,7 @@ def head(title, desc, path, root):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>{H.escape(title)}</title>
 <meta name="description" content="{H.escape(desc, quote=True)}">
 <link rel="canonical" href="{url}">
