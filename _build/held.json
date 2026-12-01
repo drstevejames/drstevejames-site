@@ -9,6 +9,7 @@
     "And the sunlight advice itself may cut the other way"
   ],
   "replace": {
-    "**Kate Bamford**": "**Kate**"
+    "**Kate Bamford**": "**Kate**",
+    "**Neale, 54.**": "**Neale.**"
   }
 }
