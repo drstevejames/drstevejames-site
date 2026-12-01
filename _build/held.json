@@ -1,5 +1,14 @@
 {
-  "_note": "Copy held back from the published site pending Steve's decision. Empty both lists and rebuild to restore.",
-  "sections": {"ABOUT": ["The time it cost me something"]},
-  "paragraphs": ["And the sunlight advice itself may cut the other way"]
+  "_note": "Departures from marketing/website-copy.md on the published site. 'sections' and 'paragraphs' are held back pending Steve's decision; 'replace' are wording changes he asked for on 1 December 2026 that the copy file does not yet carry.",
+  "sections": {
+    "ABOUT": [
+      "The time it cost me something"
+    ]
+  },
+  "paragraphs": [
+    "And the sunlight advice itself may cut the other way"
+  ],
+  "replace": {
+    "**Kate Bamford**": "**Kate**"
+  }
 }

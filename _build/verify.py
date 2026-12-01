@@ -15,6 +15,7 @@ def norm(s):
 total=miss=0
 for pp in parts[2:]:
     title,_,body = pp.partition("\n"); title=title.strip()
+    for a, z in HELD.get("replace", {}).items(): body = body.replace(a, z)
     for h in HELD["sections"].get(title, []):
         body = re.sub(rf"^### {re.escape(h)}\n.*?(?=^### |\Z)", "", body, flags=re.S|re.M)
     page = (site/slugs[title]).read_text(encoding="utf-8")

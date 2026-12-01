@@ -32,7 +32,7 @@ VIDEO = {  # marketing/testimonials/video/links.md
     "neale-baseline": "YX8Sn79Ldko", "kate-home": "RYhPQN_uEz0", "kate-programme": "2vH7i6wgsqg",
     "kate-about": "XErBaD3cuBI", "kate-approach": "3JM3-zkls74",
 }
-WHO = {"neale": "Neale, 54", "kate": "Kate Bamford"}
+WHO = {"neale": "Neale, Former UK MD, Fortune Global 500 Company", "kate": "Kate, Senior Partner, Professional Services Firm"}
 
 LABELS = {"Hero", "The physician", "The uncomfortable sentence", "The promise", "Proof",
           "The process", "The step", "Opening"}
@@ -44,6 +44,8 @@ def slug(t):
 
 
 def clean(md, root):
+    for a, z in HELD.get("replace", {}).items():
+        md = md.replace(a, z)
     md = re.sub(r"\*\*\[(?:(?!\*\*\[).)*?\]\*\*", "", md, flags=re.S)
     md = re.sub(r"\[Secondary link:.*?\]", "", md)
     md = "\n\n".join(p for p in re.split(r"\n\s*\n", md) if not p.lstrip().startswith(tuple(HELD["paragraphs"])))
@@ -176,7 +178,7 @@ def videos(keys):
         who = WHO[k.split("-")[0]]
         out.append(
             f'<figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/{VIDEO[k]}?rel=0&amp;modestbranding=1" '
-            f'title="{who}, in their own words" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
+            f'title="{who.split(',')[0]}, in their own words" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
             f'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{who}</figcaption></figure>')
     return f'<div class="videos n{len(keys)}">' + "".join(out) + "</div>"
 
@@ -286,6 +288,8 @@ def build_home():
     # split the proof at the second client: Neale's figures and words left, Kate's sentence right
     cut = proof_html.index("<p>And the sentence")
     neale_html, kate_html = proof_html[:cut], proof_html[cut:]
+    assert neale_html.count("</p></blockquote>") == 1
+    neale_html = neale_html.replace("</p></blockquote>", "</p><footer><strong>Neale</strong>, Former UK MD, Fortune Global 500 Company</footer></blockquote>")
     evidence = blocks_html(S["Evidence, briefly"]["blocks"]).replace(
         "The workings are on the evidence page.", 'The workings are on the <a href="evidence/">evidence page</a>.')
     assert 'href="evidence/"' in evidence
