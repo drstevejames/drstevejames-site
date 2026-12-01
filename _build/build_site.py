@@ -298,15 +298,6 @@ def build_home():
       <h1>{inline(hp[0][2:])}</h1>
       <p>{inline(hp[1])}</p>
       <p>{inline(hp[2])}</p>
-      <figure class="hero-fig">
-        <figcaption>Neale, 54 · first MRI, and ninety days later</figcaption>
-        <dl>
-          <div><dt>Visceral fat</dt><dd>8.4 L <span class="to">&rarr;</span> 6.8 L</dd></div>
-          <div><dt>Liver fat</dt><dd>more than halved</dd></div>
-          <div><dt>Blood pressure</dt><dd>raised <span class="to">&rarr;</span> normal</dd></div>
-          <div><dt>Insulin resistance</dt><dd>borderline <span class="to">&rarr;</span> almost resolved</dd></div>
-        </dl>
-      </figure>
       <p class="feel">{inline(hp[3])}</p>
       <div class="actions">
         <a class="btn" href="book/">Book an initial talk</a>

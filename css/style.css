@@ -71,12 +71,6 @@ a:hover { text-decoration-thickness: 2px; }
 .hero p { font-size: 22px; line-height: 1.45; margin: 0 0 16px; max-width: 30em; }
 .hero .feel { color: var(--quiet); font-style: italic; }
 .hero-photo img { border-radius: 3px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 62% 30%; }
-.hero-fig { margin: 26px 0 24px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 14px 0 10px; max-width: 30em; }
-.hero-fig figcaption { font-family: var(--sans); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--quiet); margin-bottom: 8px; }
-.hero-fig dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
-.hero-fig dt { font-family: var(--sans); font-size: 13px; color: var(--quiet); }
-.hero-fig dd { margin: 0 0 6px; font-size: 21px; line-height: 1.25; }
-.hero-fig dd .to { color: var(--brass); padding: 0 .2em; }
 .orient { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .orient p { font-size: 17px; color: var(--quiet); line-height: 1.6; margin: 0; padding: 20px 0; max-width: 62em; }
 
@@ -241,8 +235,7 @@ tr:last-child td { border-top: 1px solid var(--ink); border-bottom: 1px solid va
   .brand { font-size: 17px; }
   .brand span { display: block; font-size: 13px; }
   .site-head .btn { display: none; }
-  .hero-fig dl { grid-template-columns: 1fr; }
-}
+  }
 @media print {
   .site-head .nav, .menu, .btn, .videos, .site-foot { display: none; }
   body { background: #fff; }

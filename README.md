@@ -57,8 +57,8 @@ Colours, type and spacing are controlled from the `:root` block at the top of th
 - No wordmark: the header sets "Dr Steve James · Whole Life Medicine" in type, per BRAND.md.
 - Video testimonials are embedded from YouTube (`youtube-nocookie.com`); ids are in
   `marketing/testimonials/video/links.md`.
-- The hero carries Neale's before-and-after figures as its measurement. Replace with the
-  VO₂ max curve or a photographed page when one exists.
+- The hero has no measurement visual beneath it yet. BRAND.md asks for the VO₂ max curve or a
+  photographed page there when one exists.
 
 ## Going live on drstevejames.com
 
