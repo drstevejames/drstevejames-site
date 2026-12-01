@@ -128,6 +128,9 @@ blockquote.q footer strong { font-weight: 600; color: var(--ink); }
 
 .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 12px 0 0; }
 .videos.n1 { grid-template-columns: 1fr; max-width: 760px; }
+.prose + .videos { margin-top: 30px; }
+.top-vid { padding-top: 8px; }
+.top-vid + .sec { padding-top: 28px; }
 .vid { margin: 0; }
 .vid .frame { position: relative; aspect-ratio: 16 / 9; background: var(--ink); border-radius: 3px; overflow: hidden; }
 .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

@@ -335,6 +335,7 @@ def build_home():
 <section class="sec">
   <div class="wrap narrow">
     <div class="prose big">{blocks_html(S["— I SEE YOU —"]["blocks"])}</div>
+    {videos(["kate-home"])}
   </div>
 </section>
 
@@ -360,10 +361,9 @@ def build_home():
 <section class="sec" id="proof">
   <div class="wrap">
     <div class="proof-grid">
-      <div class="prose">{neale_html}</div>
+      <div><div class="prose">{neale_html}</div>{videos(["neale-home"])}</div>
       <div class="prose">{kate_html}</div>
     </div>
-    {videos(["neale-home", "kate-home"])}
     <p class="note-small">One client&rsquo;s results. Individual outcomes depend on starting point, adherence and clinical circumstances.</p>
   </div>
 </section>
@@ -407,7 +407,7 @@ def build_home():
 
 
 # ---------------------------------------------------------------- inner pages
-def build_page(key, slug_, name, desc, h1=None, photo=None, figs=None, vids=None, toc=False, extra=None):
+def build_page(key, slug_, name, desc, h1=None, photo=None, figs=None, vids=None, toc=False, extra=None, top_vids=None):
     """figs: {section title: html placed under that section's heading}; extra: {section title: html placed after its text}."""
     root = "../"
     figs, extra = figs or {}, extra or {}
@@ -465,6 +465,8 @@ def build_page(key, slug_, name, desc, h1=None, photo=None, figs=None, vids=None
         head_html = (f'<header class="page-head"><div class="wrap narrow">{eyebrow}<h1>{h1_html}</h1>'
                      f'<div class="prose lead">{lead}</div>{aside}</div></header>')
 
+    if top_vids:
+        head_html += f'\n<section class="sec tight top-vid"><div class="wrap narrow">{videos(top_vids)}</div></section>'
     body = f'<main id="main">\n{head_html}\n{toc_html}\n' + "\n".join(out) + f"\n{vid_html}\n{step}\n</main>\n"
     page = head(f"{name} · Dr Steve James", desc, f"{slug_}/", root) + header(root, slug_) + body + footer(root)
     write(f"{slug_}/index.html", page)
@@ -478,8 +480,7 @@ def build_all():
                "Energy is the currency of life. Resource, challenge and recovery; the signals your body reads; and the health state they set up.",
                h1="Approach",
                figs={"Opening": figure("steve-explaining", "Dr Steve James in profile, explaining something with both hands open.", r, cls="short")},
-               extra={"Signals and your health state": health_map(r)},
-               vids=["kate-approach"])
+               extra={"Opening": videos(["kate-approach"]), "Signals and your health state": health_map(r)})
 
     two_up = ('<div class="two-up">'
               + figure("blood-draw", "A forearm resting on a phlebotomy chair with a butterfly needle in place while blood is drawn.", r, sizes="(min-width: 800px) 350px, 100vw")
@@ -489,18 +490,20 @@ def build_all():
                "The Baseline: an extensive history, a day of the best investigations available in London, and an unhurried consultation that reads all of it together. £5,000.",
                figs={"A day of the best investigations available": two_up},
                extra={"The picture you leave with": health_map(r)},
-               vids=["neale-baseline"])
+               top_vids=["neale-baseline"])
 
     build_page("THE PROGRAMME", "the-programme", "The Programme",
                "The Programme: three or six months with one doctor, including The Baseline, six consultations and The Review with repeat testing. £12,000.",
                figs={"The Week": figure("treadmill-stride", "Legs mid-stride on a treadmill, blurred with movement.", r)},
-               vids=["neale-programme", "kate-programme"])
+               extra={"Where it gets difficult": videos(["kate-programme"])},
+               top_vids=["neale-programme"])
 
     build_page("ABOUT", "about", "About",
                "NHS Consultant in Intensive Care Medicine at King's College Hospital and Honorary Consultant in Metabolic Health at University College Hospital London.",
                photo=img("steve-portrait", "Dr Steve James, smiling, in a dark overcoat.", r, sizes="(min-width: 860px) 400px, 100vw", eager=True),
                figs={"What it's like to sit with me": figure("steve-listening", "Dr Steve James seated at a low table, hands together, listening.", r)},
-               vids=["neale-about", "kate-about"])
+               extra={"What it's like to sit with me": videos(["neale-about"])},
+               top_vids=["kate-about"])
 
     build_page("BOOK AN INITIAL TALK", "book", "Book an initial talk",
                "Book an initial talk with Dr Steve James. Free, thirty to forty minutes, and it might end with a no.",
