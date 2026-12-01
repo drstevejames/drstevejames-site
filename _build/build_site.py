@@ -23,6 +23,10 @@ RAW = {}
 for pp in parts[2:]:
     t, _, b = pp.partition("\n")
     RAW[t.strip()] = b
+for _page, _ins in HELD.get("insert_before", {}).items():
+    for _mark, _md in _ins.items():
+        assert RAW[_page].count(_mark + "\n") == 1, _mark
+        RAW[_page] = RAW[_page].replace(_mark + "\n", _md + _mark + "\n")
 
 NAV = [("approach", "Approach"), ("the-baseline", "The Baseline"), ("the-programme", "The Programme"),
        ("evidence", "Evidence"), ("about", "About")]
