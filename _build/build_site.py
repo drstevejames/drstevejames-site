@@ -182,7 +182,7 @@ def videos(keys):
     for k in keys:
         who = WHO[k.split("-")[0]]
         out.append(
-            f'<figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/{VIDEO[k]}?rel=0&amp;modestbranding=1" '
+            f'<figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/{VIDEO[k]}?rel=0&amp;modestbranding=1&amp;cc_load_policy=3&amp;enablejsapi=1" '
             f'title="{who.split(',')[0]}, in their own words" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
             f'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>{who}</figcaption></figure>')
     return f'<div class="videos n{len(keys)}">' + "".join(out) + "</div>"
@@ -263,6 +263,7 @@ def footer(root):
     </ul>
   </div>
 </footer>
+<script src="{root}js/captions-off.js" defer></script>
 </body>
 </html>
 """
@@ -542,6 +543,8 @@ def build_misc():
     (OUT / "sitemap.xml").write_text(sm, encoding="utf-8")
     (OUT / "css").mkdir(exist_ok=True)
     shutil.copy(CSS, OUT / "css" / "style.css")
+    (OUT / "js").mkdir(exist_ok=True)
+    shutil.copy(CSS.parent / "js" / "captions-off.js", OUT / "js" / "captions-off.js")
     (OUT / "img").mkdir(exist_ok=True)
     for p in IMG.glob("*"):
         if p.name != "health-map-1000.png":

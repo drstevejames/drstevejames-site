@@ -21,6 +21,7 @@ for-referrers/          For referrers (linked from the footer and the Book page)
 404.html                Not-found page
 css/style.css           The whole design system
 img/                    Web-sized photographs (800 and 1600 px) and the Health Map
+js/captions-off.js      Turns YouTube's own captions off on the clips (they have burned-in subtitles)
 robots.txt              Open to all crawlers including AI, deliberately
 sitemap.xml             Update when pages are added
 _build/                 How the pages were generated — not published (see below)
