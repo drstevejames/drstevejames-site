@@ -201,8 +201,10 @@ def cta(md, root, book=True):
             f'<div class="actions">{btns}</div></div></section>')
 
 
-def head(title, desc, path, root):
+def head(title, desc, path, root, share_desc=None):
+    """share_desc: the line shown under the title when the link is pasted into WhatsApp, iMessage, LinkedIn and so on."""
     url = SITE + path
+    share_desc = share_desc or desc
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -215,10 +217,16 @@ def head(title, desc, path, root):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dr Steve James · Whole Life Medicine">
 <meta property="og:title" content="{H.escape(title, quote=True)}">
-<meta property="og:description" content="{H.escape(desc, quote=True)}">
+<meta property="og:description" content="{H.escape(share_desc, quote=True)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}img/steve-in-conversation-1600.jpg">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{SITE}img/share-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dr Steve James, seated, mid-conversation.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}img/share-preview.jpg">
 <link rel="stylesheet" href="{root}css/style.css">
 </head>
 <body>
@@ -410,7 +418,9 @@ def build_home():
 """
     page = (head("Dr Steve James · Whole Life Medicine",
                  "A day of testing in London across everything that bears on your health, a consultation that reads all of it together, and three or six months of work. One doctor throughout.",
-                 "", root) + header(root, None) + body + footer(root))
+                 "", root,
+                 share_desc="Energy is the currency of life. I measure where yours is going, so you can choose a different life.")
+            + header(root, None) + body + footer(root))
     write("index.html", page)
 
 
