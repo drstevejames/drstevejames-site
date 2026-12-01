@@ -50,6 +50,9 @@ Colours, type and spacing are controlled from the `:root` block at the top of th
 
 ## Still open
 
+- Two passages are held back in `_build/held.json` pending Steve's decision: the About section
+  "The time it cost me something" and the Weller sunlight sentence on Evidence. Empty the
+  lists there and rebuild to restore them.
 - No privacy page yet — the footer does not link to one.
 - No wordmark: the header sets "Dr Steve James · Whole Life Medicine" in type, per BRAND.md.
 - Video testimonials are embedded from YouTube (`youtube-nocookie.com`); ids are in

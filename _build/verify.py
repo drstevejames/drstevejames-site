@@ -1,6 +1,8 @@
 """Check the built pages against the copy file: every sentence of copy present, nothing editorial leaked, all links and images resolve."""
 import re, sys, pathlib, html
 copy, site = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+import json
+HELD = json.loads((pathlib.Path(__file__).parent / "held.json").read_text(encoding="utf-8"))
 src = copy.read_text(encoding="utf-8").split("\n## Before shipping")[0]
 parts = re.split(r"^# (?=[A-Z])", src, flags=re.M)
 slugs = {"HOME":"index.html","APPROACH":"approach/index.html","THE BASELINE":"the-baseline/index.html","THE PROGRAMME":"the-programme/index.html",
@@ -13,6 +15,8 @@ def norm(s):
 total=miss=0
 for pp in parts[2:]:
     title,_,body = pp.partition("\n"); title=title.strip()
+    for h in HELD["sections"].get(title, []):
+        body = re.sub(rf"^### {re.escape(h)}\n.*?(?=^### |\Z)", "", body, flags=re.S|re.M)
     page = (site/slugs[title]).read_text(encoding="utf-8")
     vis = norm(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style).*?</\1>", "", page, flags=re.S)))
     # copy = blockquote lines + plain non-note lines (tables included)
@@ -33,6 +37,7 @@ for pp in parts[2:]:
     text=re.sub(r"\*\*\[(?:(?!\*\*\[).)*?\]\*\*","",text,flags=re.S)
     text=re.sub(r"\[Secondary link:.*?\]","",text).replace("*(The eight words on the map, v3, 12 October 2026.)*","")
     for para in re.split(r"\n\s*\n", text):
+        if para.lstrip().startswith(tuple(HELD["paragraphs"])): continue
         for sent in re.split(r"(?<=[.?!:])\s+|\n(?=[-—|] )|\s\|\s", " ".join(para.split()) if "|" not in para else para):
             n = norm(sent)
             if len(n) < 12: continue

@@ -11,6 +11,8 @@ import markdown
 from PIL import Image
 
 COPY, IMG, CSS, OUT = (pathlib.Path(a) for a in sys.argv[1:5])
+import json
+HELD = json.loads((pathlib.Path(__file__).parent / "held.json").read_text(encoding="utf-8"))
 SITE = "https://drstevejames.com/"
 WA = "https://wa.me/447346004233"
 PHONE = "+44 7346 004233"
@@ -44,6 +46,7 @@ def slug(t):
 def clean(md, root):
     md = re.sub(r"\*\*\[(?:(?!\*\*\[).)*?\]\*\*", "", md, flags=re.S)
     md = re.sub(r"\[Secondary link:.*?\]", "", md)
+    md = "\n\n".join(p for p in re.split(r"\n\s*\n", md) if not p.lstrip().startswith(tuple(HELD["paragraphs"])))
     md = md.replace("*(The eight words on the map, v3, 12 October 2026.)*", "")
     md = md.replace("[evidence page]", f"[evidence page]({root}evidence/)")
     md = md.replace("[For referrers]", f"[For referrers]({root}for-referrers/)")
@@ -413,7 +416,7 @@ def build_page(key, slug_, name, desc, h1=None, photo=None, figs=None, vids=None
     """figs: {section title: html placed under that section's heading}; extra: {section title: html placed after its text}."""
     root = "../"
     figs, extra = figs or {}, extra or {}
-    secs = parse(RAW[key], root)
+    secs = [s for s in parse(RAW[key], root) if s["title"] not in HELD["sections"].get(key, [])]
     pre = secs[0]["blocks"]
     lead, aside = "", ""
     if pre:
