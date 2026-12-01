@@ -234,7 +234,7 @@ def header(root, current):
     <nav class="nav" aria-label="Primary">{links}</nav>
     <div class="head-right">
       <a class="btn small" href="{root}book/">Book an initial talk</a>
-      <details class="menu"><summary>Menu</summary><nav aria-label="Menu">{links}{link("book", "Book an initial talk")}{link("for-referrers", "For referrers")}</nav></details>
+      <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="{home}"{' aria-current="page"' if current is None and root != "/" else ""}>Home</a>{links}{link("book", "Book an initial talk")}{link("for-referrers", "For referrers")}</nav></details>
     </div>
   </div>
 </header>
@@ -242,7 +242,7 @@ def header(root, current):
 
 
 def footer(root):
-    links = "".join(f'<li><a href="{root}{s}/">{n}</a></li>' for s, n in NAV)
+    links = f'<li><a href="{root or "./"}">Home</a></li>' + "".join(f'<li><a href="{root}{s}/">{n}</a></li>' for s, n in NAV)
     return f"""<footer class="site-foot">
   <div class="wrap cols">
     <div>
