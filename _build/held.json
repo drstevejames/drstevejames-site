@@ -10,6 +10,7 @@
   ],
   "replace": {
     "**Kate Bamford**": "**Kate**",
-    "**Neale, 54.**": "**Neale.**"
+    "**Neale, 54.**": "**Neale.**",
+    "**You message me on WhatsApp.** It comes to me": "**You message me on WhatsApp, on [+44 7346 004233](https://wa.me/447346004233).** It comes to me"
   }
 }

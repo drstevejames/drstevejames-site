@@ -9,6 +9,7 @@ slugs = {"HOME":"index.html","APPROACH":"approach/index.html","THE BASELINE":"th
          "ABOUT":"about/index.html","BOOK AN INITIAL TALK":"book/index.html","FOR REFERRERS":"for-referrers/index.html","EVIDENCE":"evidence/index.html"}
 def norm(s):
     s = html.unescape(s)
+    s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)  # a markdown link counts as its text
     for a,b in (("’","'"),("‘","'"),("“",'"'),("”",'"'),("…","..."),(" "," "),("–","-"),("—","-")): s = s.replace(a,b)
     s = re.sub(r"[*_`#>|]", "", s)
     return re.sub(r"[^a-z0-9£%]+", " ", s.lower()).strip()
