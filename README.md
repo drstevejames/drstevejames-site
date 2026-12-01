@@ -1,65 +1,73 @@
 # drstevejames.com
 
-Static site. No build step, no framework, no dependencies. Plain HTML and one CSS file,
-which is the entire point — every page is real HTML on first load and therefore readable by
-Google, by scrapers, and by the AI assistants people increasingly ask for recommendations.
-The previous Hostinger site rendered client-side and was effectively invisible to all three.
+Static site. Plain HTML and one CSS file, served as-is by GitHub Pages. Every page is real
+HTML on first load, so it is readable by Google, by scrapers, and by the AI assistants people
+ask for recommendations.
 
-## Preview it locally
-
-Double-click `index.html`. It opens in your browser and behaves exactly as it will live.
+Rebuilt 1 December 2026 from `marketing/website-copy.md` (the settled page text), the approved
+photographs from the December 2023 Dominic James shoot, and The Health Map v3.
 
 ## Structure
 
 ```
 index.html              Home
-programme/              The programme and pricing
-testing/                What is measured and why
-stress/                 Stress, sleep, circadian rhythm
-movement/               Muscle, VO2 max, training protocols, morning sequence
-relationships/          Relationship health
-assessment/             Health Patterns questionnaire landing page
+approach/               Approach — the energy model, signals, what gets measured
+the-baseline/           The Baseline — what it is, the day of testing, the cost
+the-programme/          The Programme — The Week, The Review, the cost, The Year
+evidence/               Evidence — every test and questionnaire, and what isn't promoted
 about/                  About Dr Steve James
+book/                   Book an initial talk
+for-referrers/          For referrers (linked from the footer and the Book page)
 404.html                Not-found page
 css/style.css           The whole design system
-img/                    Optimised web images (photography goes here)
+img/                    Web-sized photographs (800 and 1600 px) and the Health Map
 robots.txt              Open to all crawlers including AI, deliberately
 sitemap.xml             Update when pages are added
+_build/                 How the pages were generated — not published (see below)
 ```
 
 ## Editing
 
-Copy lives directly in the HTML. To change wording, open the relevant `index.html` in any
-text editor and edit the text between the tags. Anything inside `<!-- -->` is a comment and
-does not appear on the page.
+Small wording changes: open the page's `index.html` in a text editor and change the text
+between the tags.
 
-Colours, type and spacing are all controlled from the `:root` block at the top of
-`css/style.css`. Changing a value there changes it everywhere.
+Larger changes: the pages are generated from the copy file, so the copy stays the single
+source of truth. From the Health Awakening project folder:
 
-## Placeholders still to replace
+```
+python3 _build/build_site.py marketing/website-copy.md <web-image-folder> _build/site.css <this-repo>
+python3 _build/verify.py marketing/website-copy.md <this-repo>
+```
 
-- `.img-placeholder` blocks — swap for real `<img>` tags once photography exists
-- Google Form link on `assessment/index.html` — two `href="#"` to replace
-- Logo `<img>` tags in `index.html` and `about/index.html` are commented out pending
-  confirmation of permitted use
-- Attribution on the home page pull quote
+`build_site.py` renders the copy verbatim and refuses to write a page if an editorial note
+(anything in `**[ ... ]**`) would appear on it. `verify.py` checks every sentence of the copy
+is on its page and that no link or image is broken. `export_images.py` makes the web-sized
+photographs from the full-resolution originals, with the crops used on the site.
 
-## Deploying to GitHub Pages
+Folders starting with an underscore are not published by GitHub Pages.
 
-1. Create a public repository, e.g. `drstevejames-site`
-2. Push this folder to the `main` branch
-3. Repository **Settings** → **Pages** → Source: `main`, folder `/ (root)`
-4. Under **Custom domain**, enter `drstevejames.com` — this writes a `CNAME` file
-5. At the domain registrar, point DNS at GitHub:
-   - `A` records on the apex: `185.199.108.153`, `185.199.109.153`,
-     `185.199.110.153`, `185.199.111.153`
-   - `CNAME` on `www` → `<username>.github.io`
-6. Tick **Enforce HTTPS** once the certificate issues, usually within the hour
+Colours, type and spacing are controlled from the `:root` block at the top of the stylesheet.
 
-Verify those A records against GitHub's current documentation at deploy time — they have
-changed before.
+## Still open
 
-## Do not commit video
+- No privacy page yet — the footer does not link to one.
+- No wordmark: the header sets "Dr Steve James · Whole Life Medicine" in type, per BRAND.md.
+- Video testimonials are embedded from YouTube (`youtube-nocookie.com`); ids are in
+  `marketing/testimonials/video/links.md`.
+- The hero carries Neale's before-and-after figures as its measurement. Replace with the
+  VO₂ max curve or a photographed page when one exists.
 
-See `.gitignore`. GitHub has a 100MB per-file limit and video will break the repository.
-Host video on YouTube and embed it.
+## Going live on drstevejames.com
+
+1. Merge this branch into `main` and push.
+2. Repository **Settings → Pages**: source `main`, folder `/ (root)`.
+3. Under **Custom domain**, enter `drstevejames.com`. This writes a `CNAME` file.
+4. At the domain registrar, point DNS at GitHub Pages — check the current addresses in
+   GitHub's documentation ("Managing a custom domain for your GitHub Pages site") rather than
+   copying them from an old note.
+5. Tick **Enforce HTTPS** once the certificate has issued.
+
+## Do not commit video or raw photography
+
+See `.gitignore`. Video is hosted on YouTube and embedded; full-resolution photographs stay in
+`brand/artwork/photos/`.
